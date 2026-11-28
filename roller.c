@@ -27,8 +27,8 @@ int main(int argc, char *argv[]) {
 					i++;
 				}
 		} else {
-				printf("Invalid Argument\n");
-				return 1;
+				fprintf(stderr, "usage: %s [-d] sides [-r] number of dice [-a] show array\n", argv[0]);
+				exit(1);
 		}
 	}
 	if (array == 1) {
