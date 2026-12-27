@@ -3,6 +3,7 @@
 
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 
 //Some useful functions related to name generation
 int get_file_size(FILE *fp);
@@ -19,6 +20,7 @@ void get_name(char *string, size_t string_size, const char *filename) {
 		fseek(fp, -2, SEEK_CUR);
 	}
 	fgets(string, string_size, fp);
+	string[strcspn(string, "\r\n")] = '\0';
 	fclose(fp);
 }
 //helper function to check file size
